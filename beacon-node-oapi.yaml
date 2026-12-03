@@ -10156,7 +10156,7 @@ paths:
                         pattern: '^0x[a-fA-F0-9]{96}$'
                         description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
                       minItems: 0
-                      maxItems: 33554432
+                      maxItems: 524288
                     blobs:
                       type: array
                       items:
@@ -14881,7 +14881,7 @@ paths:
                         pattern: '^0x[a-fA-F0-9]{96}$'
                         description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
                       minItems: 0
-                      maxItems: 33554432
+                      maxItems: 524288
                     blobs:
                       type: array
                       items:
@@ -41800,7 +41800,7 @@ paths:
                               pattern: '^0x[a-fA-F0-9]{96}$'
                               description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
                             minItems: 0
-                            maxItems: 33554432
+                            maxItems: 524288
                             description: Cell proofs of the blobs as defined in EIP-7594
                           blobs:
                             type: array
@@ -51033,7 +51033,7 @@ paths:
                               pattern: '^0x[a-fA-F0-9]{96}$'
                               description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
                             minItems: 0
-                            maxItems: 33554432
+                            maxItems: 524288
                           blobs:
                             type: array
                             items:
@@ -84471,7 +84471,7 @@ components:
             pattern: '^0x[a-fA-F0-9]{96}$'
             description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
           minItems: 0
-          maxItems: 33554432
+          maxItems: 524288
         blobs:
           type: array
           items:
@@ -85793,7 +85793,7 @@ components:
             pattern: '^0x[a-fA-F0-9]{96}$'
             description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
           minItems: 0
-          maxItems: 33554432
+          maxItems: 524288
         blobs:
           type: array
           items:
@@ -87186,7 +87186,7 @@ components:
             pattern: '^0x[a-fA-F0-9]{96}$'
             description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
           minItems: 0
-          maxItems: 33554432
+          maxItems: 524288
           description: Cell proofs of the blobs as defined in EIP-7594
         blobs:
           type: array
@@ -88042,7 +88042,7 @@ components:
             pattern: '^0x[a-fA-F0-9]{96}$'
             description: A G1 curve point. Used for verifying that the `KZGCommitment` for a given `Blob` is correct.
           minItems: 0
-          maxItems: 33554432
+          maxItems: 524288
         blobs:
           type: array
           items:
