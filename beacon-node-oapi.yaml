@@ -2299,7 +2299,7 @@ paths:
     get:
       operationId: getEpochSyncCommittees
       summary: Get sync committees for a state.
-      description: Retrieves the current sync committee for the given state. Also returns the subcommittee assignments.
+      description: 'Retrieves the sync committee of the requested epoch for the given state, which is the current or the next sync committee of the state. Also returns the subcommittee assignments.'
       tags:
         - Beacon
       parameters:
