@@ -1813,7 +1813,7 @@ paths:
                           description: Epoch when validator activated. 'FAR_FUTURE_EPOCH' if not activated
             application/octet-stream:
               schema:
-                description: SSZ serialized results. Use Accept header to choose this response type
+                description: 'SSZ serialized `List[Container{index: uint64, pubkey: BLSPubkey, activation_epoch: uint64}, VALIDATOR_REGISTRY_LIMIT]` bytes. Use Accept header to choose this response type'
         '400':
           description: Invalid state ID or malformed request
           content:
