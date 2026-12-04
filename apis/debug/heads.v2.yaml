@@ -5,7 +5,9 @@ get:
     Retrieves all possible chain heads (leaves of fork choice tree).
 
     From Gloas onwards, a leaf is a `(root, payload_status)` node, so a block can be returned twice,
-    once as its `empty` and once as its `full` node. For pre-Gloas leaves, `payload_status` must be `full`.
+    once as its `empty` and once as its `full` node. `payload_status` is optional for compatibility
+    with existing implementations, but beacon nodes should include it. If present, it must be `full`
+    for pre-Gloas leaves.
   tags:
     - Debug
   responses:
@@ -22,7 +24,7 @@ get:
                 type: array
                 items:
                   type: object
-                  required: [root, slot, execution_optimistic, payload_status]
+                  required: [root, slot, execution_optimistic]
                   properties:
                     root:
                       $ref: "../../beacon-node-oapi.yaml#/components/schemas/Root"
