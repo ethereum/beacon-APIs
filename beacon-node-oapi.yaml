@@ -38685,7 +38685,13 @@ paths:
     get:
       operationId: getDebugChainHeadsV2
       summary: Get fork choice leaves
-      description: Retrieves all possible chain heads (leaves of fork choice tree).
+      description: |
+        Retrieves all possible chain heads (leaves of fork choice tree).
+
+        From Gloas onwards, a leaf is a `(root, payload_status)` node, so a block can be returned twice,
+        once as its `empty` and once as its `full` node. `payload_status` is optional for compatibility
+        with existing implementations, but beacon nodes should include it. If present, it must be `full`
+        for pre-Gloas leaves.
       tags:
         - Debug
       responses:
@@ -38720,6 +38726,14 @@ paths:
                           type: boolean
                           example: false
                           description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                        payload_status:
+                          type: string
+                          enum:
+                            - empty
+                            - full
+                          description: |
+                            - `empty`: the node representing this block without its execution payload, even if the payload has been received.
+                            - `full`: the node representing this block with its execution payload.
         '500':
           description: Beacon node internal error.
           content:
