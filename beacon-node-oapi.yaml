@@ -185,7 +185,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -310,7 +316,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -448,7 +460,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -666,7 +684,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -956,7 +980,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -1166,7 +1196,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -1392,7 +1428,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -1595,7 +1637,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -1773,7 +1821,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -1983,7 +2037,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -2182,7 +2242,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -2326,7 +2392,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -2472,7 +2544,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -2645,7 +2723,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -2799,7 +2883,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -3004,7 +3094,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -3249,7 +3345,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -3465,7 +3567,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -3640,7 +3748,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -3831,7 +3945,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -4013,7 +4133,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -4169,7 +4295,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -15388,7 +15520,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -16065,7 +16203,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -21008,7 +21152,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -21163,7 +21313,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -21537,7 +21693,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -21727,7 +21889,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -22030,7 +22198,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -22167,7 +22341,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -22329,7 +22509,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -22561,7 +22747,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -34306,7 +34498,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   finalized:
                     type: boolean
                     example: false
@@ -38725,7 +38923,13 @@ paths:
                         execution_optimistic:
                           type: boolean
                           example: false
-                          description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                          description: |
+                            True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                            From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                            - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                            - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                            - `get_head(store)` for responses derived from the head, such as duties and head events
                         payload_status:
                           type: string
                           enum:
@@ -39788,7 +39992,7 @@ paths:
                         description: 'Set to true if the node is syncing, false if the node is synced.'
                       is_optimistic:
                         type: boolean
-                        description: Set to true if the node is optimistically tracking head.
+                        description: 'Set to true if the node is optimistically tracking head, `is_optimistic` of the fork choice head.'
                       el_offline:
                         type: boolean
                         description: Set to true if the execution client is offline.
@@ -40096,7 +40300,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   data:
                     type: array
                     items:
@@ -40259,7 +40469,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   data:
                     type: array
                     items:
@@ -40401,7 +40617,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   data:
                     type: array
                     items:
@@ -40543,7 +40765,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   data:
                     type: array
                     items:
@@ -40704,7 +40932,13 @@ paths:
                   execution_optimistic:
                     type: boolean
                     example: false
-                    description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+                    description: |
+                      True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+                      From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+                      - `(root, PENDING)` for a block, header or state, the payload the block builds on
+                      - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+                      - `get_head(store)` for responses derived from the head, such as duties and head events
                   data:
                     type: array
                     items:
@@ -55554,7 +55788,13 @@ components:
     ExecutionOptimistic:
       type: boolean
       example: false
-      description: 'True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.'
+      description: |
+        True if the response references an unverified execution payload. Optimistic information may be invalidated at a later time. If the field is not present, assume the False value.
+
+        From Gloas onwards, the value is `is_optimistic` of the fork choice node the request resolves to:
+        - `(root, PENDING)` for a block, header or state, the payload the block builds on
+        - `(root, FULL)` for an execution payload envelope or its sidecars (the block’s own payload), with `true` for sidecars served before envelope import.
+        - `get_head(store)` for responses derived from the head, such as duties and head events
     Finalized:
       type: boolean
       example: false
