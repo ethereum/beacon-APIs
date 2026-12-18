@@ -18,9 +18,10 @@ post:
     - For validators served by the beacon node, if no signed proposer preferences are available
       for a given proposal slot, the beacon node SHOULD fall back to the parent block's gas limit
       when preparing the local payload or accepting bids for that validator. On the p2p network,
-      bids whose fee recipient or gas limit do not match a validator's preferences are rejected at
-      gossip validation, while bids for a slot with no available preferences are ignored; applying
-      sensible defaults reduces missed proposals during the transition.
+      bids are ignored at gossip validation if no preferences are available for their slot, if
+      their fee recipient does not match the proposer's preference, or if their gas limit is not
+      compatible with the proposer's target gas limit; applying sensible defaults reduces missed
+      proposals during the transition.
   parameters:
     - in: header
       schema:
