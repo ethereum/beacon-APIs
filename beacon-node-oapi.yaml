@@ -377,7 +377,7 @@ components:
       $ref: './types/bellatrix/block.yaml#/Bellatrix/SignedBlindedBeaconBlock'
     ConsensusVersion:
       type: string
-      enum: [phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas]
+      enum: [phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas, heze]
       example: "gloas"
     SignedValidatorRegistration:
       $ref: './types/registration.yaml#/SignedValidatorRegistration'
@@ -553,6 +553,18 @@ components:
       $ref: "./types/gloas/builder.yaml#/Gloas/BuilderPendingPayment"
     Gloas.BuilderPendingPayments:
       $ref: "./types/gloas/builder.yaml#/Gloas/BuilderPendingPayments"
+    Heze.BeaconBlock:
+      $ref: "./types/heze/block.yaml#/Heze/BeaconBlock"
+    Heze.SignedBeaconBlock:
+      $ref: "./types/heze/block.yaml#/Heze/SignedBeaconBlock"
+    Heze.BlockContents:
+      $ref: "./types/heze/block_contents.yaml#/Heze/BlockContents"
+    Heze.ExecutionPayloadEnvelope:
+      $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/ExecutionPayloadEnvelope"
+    Heze.SignedExecutionPayloadEnvelope:
+      $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/SignedExecutionPayloadEnvelope"
+    Heze.SignedExecutionPayloadEnvelopeContents:
+      $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/SignedExecutionPayloadEnvelopeContents"
     Node:
       $ref: './types/fork_choice.yaml#/Node'
     ExtraData:

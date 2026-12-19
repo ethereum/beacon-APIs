@@ -38,10 +38,12 @@ KZGCommitmentInclusionProof
 LMD
 fulu
 gloas
+heze
 LH
 ClientVersionV
 PTC
 ptc
+PQ
 PtcDuty
 produceBlockV
 stateful

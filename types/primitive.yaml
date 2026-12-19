@@ -84,6 +84,18 @@ Bytes32:
   example: "0xcf8e0d4e9587369b2301d0790347320302cc0943d5a1884560367e8208d920f2"
   pattern: "^0x[a-fA-F0-9]{64}$"
 
+Bytes40:
+  type: string
+  format: hex
+  example: "0xcf8e0d4e9587369b2301d0790347320302cc0943d5a1884560367e8208d920f2cf8e0d4e9587369b"
+  pattern: "^0x[a-fA-F0-9]{80}$"
+
+Bytes80:
+  type: string
+  format: hex
+  example: "0xcf8e0d4e9587369b2301d0790347320302cc0943d5a1884560367e8208d920f2cf8e0d4e9587369b2301d0790347320302cc0943d5a1884560367e8208d920f2cf8e0d4e9587369b2301d07903473203"
+  pattern: "^0x[a-fA-F0-9]{160}$"
+
 Graffiti:
   type: string
   format: hex
@@ -112,6 +124,12 @@ Uint8:
   type: string
   description: "Unsigned 8 bit integer, max value 255"
   pattern: "^([0-9]{1,2}|1[0-9]{2}|2[0-4][0-9]|25[0-5])$"
+  example: "0"
+
+Uint16:
+  type: string
+  description: "Unsigned 16 bit integer, max value 65535"
+  pattern: "^([0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$"
   example: "0"
 
 ExecutionAddress:
