@@ -25,7 +25,7 @@ get:
             properties:
               version:
                 type: string
-                enum: [gloas]
+                enum: [gloas, heze]
                 example: "gloas"
               data:
                 type: array
