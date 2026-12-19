@@ -8,6 +8,8 @@ There are likely to be descriptions etc outside of the list below, but new query
 
 | Endpoint                                                                                                            | [Lighthouse](https://github.com/sigp/lighthouse) | [Lodestar](https://github.com/ChainSafe/lodestar) | [Nimbus](https://github.com/status-im/nimbus-eth2) | [Prysm](https://github.com/prysmaticlabs/prysm) | [Teku](https://github.com/ConsenSys/teku) |
 |---------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|---------------------------------------------------|----------------------------------------------------|-------------------------------------------------|-------------------------------------------|
+| [#700](https://github.com/ethereum/beacon-APIs/pull/700) `GET /eth/v1/beacon/states/{state_id}/validator_pq_registrations` added |                                                  |                                                   |                                                    |                                                 |                                           |
+| [#700](https://github.com/ethereum/beacon-APIs/pull/700) `GET /eth/v1/beacon/states/{state_id}/builder_pq_registrations` added |                                                  |                                                   |                                                    |                                                 |                                           |
 
 The Following are no longer in the Standard API, removed since the latest version.
 
