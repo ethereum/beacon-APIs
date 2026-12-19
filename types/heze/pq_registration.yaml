@@ -1,0 +1,52 @@
+Heze:
+  ValidatorPQRegistration:
+    type: object
+    description: "The [`ValidatorPQRegistration`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#validatorpqregistration) object from the CL Heze spec."
+    required: [validator_index, pq_data, target_index, sweep_threshold, slot]
+    properties:
+      validator_index:
+        $ref: "../primitive.yaml#/Uint64"
+        description: "Index of the registered validator."
+      pq_data:
+        $ref: "../primitive.yaml#/Bytes80"
+        description: "Registered post-quantum material. Zero for a consolidation."
+      target_index:
+        $ref: "../primitive.yaml#/Uint64"
+        description: |
+          Index of the validator this registration consolidates into. Equal to `validator_index`
+          unless the registration is a consolidation.
+      sweep_threshold:
+        $ref: "../primitive.yaml#/Uint16"
+        description: "Registered sweep threshold. Zero for a consolidation."
+      slot:
+        $ref: "../primitive.yaml#/Uint64"
+        description: "Slot of the latest write to the registration."
+
+  ValidatorPQRegistrations:
+    type: array
+    description: "Progressive list of validator PQ registrations, at most one entry per validator."
+    items:
+      $ref: "#/Heze/ValidatorPQRegistration"
+
+  BuilderPQRegistration:
+    type: object
+    description: |
+      The [`BuilderPQRegistration`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#builderpqregistration) object from the CL Heze spec.
+      Builder registrations are keyed by public key rather than index, because a builder index is reused once its builder has withdrawn.
+    required: [builder_pubkey, pq_data, slot]
+    properties:
+      builder_pubkey:
+        $ref: "../primitive.yaml#/Pubkey"
+        description: "BLS public key of the registered builder."
+      pq_data:
+        $ref: "../primitive.yaml#/Bytes40"
+        description: "Registered post-quantum material."
+      slot:
+        $ref: "../primitive.yaml#/Uint64"
+        description: "Slot of the latest write to the registration."
+
+  BuilderPQRegistrations:
+    type: array
+    description: "Progressive list of builder PQ registrations, at most one entry per builder."
+    items:
+      $ref: "#/Heze/BuilderPQRegistration"
