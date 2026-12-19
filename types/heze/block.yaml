@@ -1,9 +1,7 @@
 Heze:
   BeaconBlockBody:
     type: object
-    description: |
-      The [`BeaconBlockBody`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#beaconblockbody) object from the CL Heze spec.
-      The `eth1_data` and `deposits` fields are removed in Heze.
+    description: "The [`BeaconBlockBody`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#beaconblockbody) object from the CL Heze spec."
     required: [randao_reveal, graffiti, proposer_slashings, attester_slashings, attestations, voluntary_exits, sync_aggregate, bls_to_execution_changes, signed_execution_payload_bid, payload_attestations, parent_execution_requests]
     properties:
       randao_reveal:
@@ -48,10 +46,6 @@ Heze:
           $ref: "../gloas/payload_attestation.yaml#/Gloas/PayloadAttestation"
       parent_execution_requests:
         $ref: "./execution_requests.yaml#/Heze/ExecutionRequests"
-        description: |
-          Execution requests of the parent's execution payload. When building on a full parent from
-          before the Heze fork, the parent's requests are copied into this type with empty PQ
-          registration request lists.
 
   BeaconBlock:
     description: "The [`BeaconBlock`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/phase0/beacon-chain.md#beaconblock) object from the CL Heze spec."
