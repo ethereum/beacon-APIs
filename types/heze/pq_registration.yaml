@@ -30,9 +30,7 @@ Heze:
 
   BuilderPQRegistration:
     type: object
-    description: |
-      The [`BuilderPQRegistration`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#builderpqregistration) object from the CL Heze spec.
-      Builder registrations are keyed by public key rather than index, because a builder index is reused once its builder has withdrawn.
+    description: "The [`BuilderPQRegistration`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#builderpqregistration) object from the CL Heze spec."
     required: [builder_pubkey, pq_data, slot]
     properties:
       builder_pubkey:
