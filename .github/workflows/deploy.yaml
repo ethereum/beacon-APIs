@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-      - run: npm i -g @apidevtools/swagger-cli@4
+      - run: npm i -g @redocly/cli@2.93.0
       - name: Prepare deploy directory
         run: |
           mkdir ./deploy
@@ -54,7 +54,7 @@ jobs:
           pattern: releases-*
           merge-multiple: true
       - name: Bundle spec
-        run: "swagger-cli bundle ./beacon-node-oapi.yaml -r -t yaml -o ./deploy/beacon-node-oapi.yaml"
+        run: "redocly bundle ./beacon-node-oapi.yaml -d --ext yaml -o ./deploy/beacon-node-oapi.yaml"
       - name: Publish to Github Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
