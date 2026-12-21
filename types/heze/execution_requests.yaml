@@ -14,7 +14,8 @@ Heze:
         $ref: "../primitive.yaml#/Bytes80"
         description: |
           Post-quantum material to register for the validator. If the first 32 bytes are zero, the
-          request is instead a consolidation into the validator whose BLS public key is the last 48 bytes.
+          request instead registers a consolidation into the validator whose BLS public key is the
+          last 48 bytes, to be applied when migrating to post-quantum signatures.
       sweep_threshold:
         $ref: "../primitive.yaml#/Uint16"
         description: "Sweep threshold to register for the validator. Must be zero for a consolidation."
