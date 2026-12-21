@@ -136,7 +136,7 @@ post:
             properties:
               version:
                 type: string
-                enum: [gloas]
+                enum: [gloas, heze]
                 example: "gloas"
               consensus_block_value:
                 type: string
@@ -158,6 +158,8 @@ post:
                 example: false
               data:
                 anyOf:
+                  - $ref: "../../beacon-node-oapi.yaml#/components/schemas/Heze.BeaconBlock"
+                  - $ref: "../../beacon-node-oapi.yaml#/components/schemas/Heze.BlockContents"
                   - $ref: "../../beacon-node-oapi.yaml#/components/schemas/Gloas.BeaconBlock"
                   - $ref: "../../beacon-node-oapi.yaml#/components/schemas/Gloas.BlockContents"
         application/octet-stream:

@@ -45,7 +45,7 @@ get:
             properties:
               version:
                 type: string
-                enum: [phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas]
+                enum: [phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas, heze]
                 example: "gloas"
               data:
                 anyOf:

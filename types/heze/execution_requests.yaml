@@ -1,0 +1,83 @@
+Heze:
+  ValidatorPQRegistrationRequest:
+    type: object
+    description: "The [`ValidatorPQRegistrationRequest`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#validatorpqregistrationrequest) object from the CL Heze spec."
+    required: [source_address, validator_pubkey, pq_data, sweep_threshold]
+    properties:
+      source_address:
+        $ref: "../primitive.yaml#/ExecutionAddress"
+        description: "Execution address which sent the request."
+      validator_pubkey:
+        $ref: "../primitive.yaml#/Pubkey"
+        description: "BLS public key of the validator."
+      pq_data:
+        $ref: "../primitive.yaml#/Bytes80"
+        description: |
+          Post-quantum material to register for the validator. If the first 32 bytes are zero, the
+          request instead registers a consolidation into the validator whose BLS public key is the
+          last 48 bytes, to be applied when migrating to post-quantum signatures.
+      sweep_threshold:
+        $ref: "../primitive.yaml#/Uint16"
+        description: "Sweep threshold to register for the validator. Must be zero for a consolidation."
+
+  BuilderPQRegistrationRequest:
+    type: object
+    description: "The [`BuilderPQRegistrationRequest`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#builderpqregistrationrequest) object from the CL Heze spec."
+    required: [source_address, builder_pubkey, pq_data]
+    properties:
+      source_address:
+        $ref: "../primitive.yaml#/ExecutionAddress"
+        description: "Execution address which sent the request."
+      builder_pubkey:
+        $ref: "../primitive.yaml#/Pubkey"
+        description: "BLS public key of the builder."
+      pq_data:
+        $ref: "../primitive.yaml#/Bytes40"
+        description: "Post-quantum material to register for the builder."
+
+  ExecutionRequests:
+    type: object
+    description: "The [`ExecutionRequests`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/heze/beacon-chain.md#executionrequests) object from the CL Heze spec."
+    required: [deposits, withdrawals, consolidations, builder_deposits, builder_exits, validator_pq_registrations, builder_pq_registrations]
+    properties:
+      deposits:
+        type: array
+        description: "Progressive list of deposit requests."
+        items:
+          $ref: "../electra/deposit.yaml#/Electra/DepositRequest"
+      withdrawals:
+        type: array
+        description: "Progressive list of withdrawal requests."
+        maxItems: 16
+        items:
+          $ref: "../electra/withdrawal.yaml#/Electra/WithdrawalRequest"
+      consolidations:
+        type: array
+        description: "Progressive list of consolidation requests."
+        maxItems: 2
+        items:
+          $ref: "../electra/consolidation.yaml#/Electra/ConsolidationRequest"
+      builder_deposits:
+        type: array
+        description: "Progressive list of builder deposit requests."
+        maxItems: 64
+        items:
+          $ref: "../gloas/execution_requests.yaml#/Gloas/BuilderDepositRequest"
+      builder_exits:
+        type: array
+        description: "Progressive list of builder exit requests."
+        maxItems: 16
+        items:
+          $ref: "../gloas/execution_requests.yaml#/Gloas/BuilderExitRequest"
+      validator_pq_registrations:
+        type: array
+        description: "Progressive list of validator PQ registration requests."
+        maxItems: 1024
+        items:
+          $ref: "#/Heze/ValidatorPQRegistrationRequest"
+      builder_pq_registrations:
+        type: array
+        description: "Progressive list of builder PQ registration requests."
+        maxItems: 1024
+        items:
+          $ref: "#/Heze/BuilderPQRegistrationRequest"
