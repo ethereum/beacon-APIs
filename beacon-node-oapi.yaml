@@ -553,6 +553,8 @@ components:
       $ref: "./types/gloas/builder.yaml#/Gloas/BuilderPendingPayment"
     Gloas.BuilderPendingPayments:
       $ref: "./types/gloas/builder.yaml#/Gloas/BuilderPendingPayments"
+    Heze.BeaconState:
+      $ref: "./types/heze/state.yaml#/Heze/BeaconState"
     Heze.BeaconBlock:
       $ref: "./types/heze/block.yaml#/Heze/BeaconBlock"
     Heze.SignedBeaconBlock:
