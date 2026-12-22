@@ -148,6 +148,16 @@ paths:
     $ref: "./apis/beacon/light_client/finality_update.yaml"
   /eth/v1/beacon/light_client/optimistic_update:
     $ref: "./apis/beacon/light_client/optimistic_update.yaml"
+  /eth/v1/beacon/light_client/core_bootstrap/{block_root}:
+    $ref: "./apis/beacon/light_client/core_bootstrap.yaml"
+  /eth/v1/beacon/light_client/core_set_updates:
+    $ref: "./apis/beacon/light_client/core_set_updates.yaml"
+  /eth/v1/beacon/light_client/head_confirmation:
+    $ref: "./apis/beacon/light_client/head_confirmation.yaml"
+  /eth/v1/beacon/light_client/head_confirmation/{block_id}:
+    $ref: "./apis/beacon/light_client/head_confirmation_by_block.yaml"
+  /eth/v1/beacon/light_client/epoch_proof:
+    $ref: "./apis/beacon/light_client/epoch_proof.yaml"
   /eth/v2/beacon/pool/attestations:
     $ref: "./apis/beacon/pool/attestations.v2.yaml"
   /eth/v1/beacon/pool/payload_attestations:
@@ -567,6 +577,14 @@ components:
       $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/SignedExecutionPayloadEnvelope"
     Heze.SignedExecutionPayloadEnvelopeContents:
       $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/SignedExecutionPayloadEnvelopeContents"
+    PQ.LightClientCoreBootstrap:
+      $ref: './types/pq/light_client.yaml#/PQ/LightClientCoreBootstrap'
+    PQ.LightClientCoreSetUpdate:
+      $ref: './types/pq/light_client.yaml#/PQ/LightClientCoreSetUpdate'
+    PQ.LightClientHeadConfirmation:
+      $ref: './types/pq/light_client.yaml#/PQ/LightClientHeadConfirmation'
+    PQ.LightClientEpochProof:
+      $ref: './types/pq/light_client.yaml#/PQ/LightClientEpochProof'
     Node:
       $ref: './types/fork_choice.yaml#/Node'
     ExtraData:
