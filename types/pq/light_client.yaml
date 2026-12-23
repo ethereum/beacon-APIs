@@ -73,17 +73,15 @@ PQ:
     items:
       $ref: '#/PQ/CoreMember'
 
-  AttestingSet:
+  AttestingSetSummary:
     type: object
-    description: "The `AttestingSet` object from the CL PQ spec."
-    required: [epoch, core, orbit, orbit_candidate_count, core_root]
+    description: "The `AttestingSetSummary` object from the CL PQ light client spec: the `AttestingSet` with its core list replaced by that list's hash tree root."
+    required: [epoch, core_list_root, orbit, orbit_candidate_count, core_root]
     properties:
       epoch:
         $ref: '../primitive.yaml#/Uint64'
-      core:
-        type: array
-        items:
-          $ref: '../primitive.yaml#/Uint64'
+      core_list_root:
+        $ref: '../primitive.yaml#/Root'
       orbit:
         type: array
         items:
@@ -117,7 +115,7 @@ PQ:
     required: [attesting_set, attesting_set_branch, core_members, randao_mix, randao_mix_branch]
     properties:
       attesting_set:
-        $ref: '#/PQ/AttestingSet'
+        $ref: '#/PQ/AttestingSetSummary'
       attesting_set_branch:
         $ref: '#/PQ/AttestingSetBranch'
       core_members:
@@ -180,7 +178,7 @@ PQ:
       confirmation:
         $ref: '#/PQ/LightClientHeadConfirmation'
       attesting_set:
-        $ref: '#/PQ/AttestingSet'
+        $ref: '#/PQ/AttestingSetSummary'
       attesting_set_branch:
         $ref: '#/PQ/AttestingSetBranch'
       randao_mix:
