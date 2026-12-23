@@ -150,8 +150,8 @@ paths:
     $ref: "./apis/beacon/light_client/optimistic_update.yaml"
   /eth/v1/beacon/light_client/core_bootstrap/{block_root}:
     $ref: "./apis/beacon/light_client/core_bootstrap.yaml"
-  /eth/v1/beacon/light_client/core_set_updates:
-    $ref: "./apis/beacon/light_client/core_set_updates.yaml"
+  /eth/v1/beacon/light_client/core_updates:
+    $ref: "./apis/beacon/light_client/core_updates.yaml"
   /eth/v1/beacon/light_client/head_confirmation:
     $ref: "./apis/beacon/light_client/head_confirmation.yaml"
   /eth/v1/beacon/light_client/head_confirmation/{block_id}:
@@ -579,8 +579,8 @@ components:
       $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/SignedExecutionPayloadEnvelopeContents"
     PQ.LightClientCoreBootstrap:
       $ref: './types/pq/light_client.yaml#/PQ/LightClientCoreBootstrap'
-    PQ.LightClientCoreSetUpdate:
-      $ref: './types/pq/light_client.yaml#/PQ/LightClientCoreSetUpdate'
+    PQ.LightClientCoreUpdate:
+      $ref: './types/pq/light_client.yaml#/PQ/LightClientCoreUpdate'
     PQ.LightClientHeadConfirmation:
       $ref: './types/pq/light_client.yaml#/PQ/LightClientHeadConfirmation'
     PQ.LightClientEpochProof:

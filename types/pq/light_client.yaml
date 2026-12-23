@@ -109,9 +109,9 @@ PQ:
         items:
           $ref: '#/PQ/XMSSSignature'
 
-  CoreSetSnapshot:
+  CoreSnapshot:
     type: object
-    description: "The `CoreSetSnapshot` object from the CL PQ light client spec."
+    description: "The `CoreSnapshot` object from the CL PQ light client spec."
     required: [attesting_set, attesting_set_branch, core_members, randao_mix, randao_mix_branch]
     properties:
       attesting_set:
@@ -133,7 +133,7 @@ PQ:
       header:
         $ref: '#/PQ/LightClientCoreHeader'
       snapshot:
-        $ref: '#/PQ/CoreSetSnapshot'
+        $ref: '#/PQ/CoreSnapshot'
 
   LightClientHeadConfirmation:
     type: object
@@ -154,9 +154,9 @@ PQ:
         items:
           $ref: '#/PQ/CompactCoreAttestation'
 
-  CoreSetDelta:
+  CoreDelta:
     type: object
-    description: "The `CoreSetDelta` object from the CL PQ light client spec."
+    description: "The `CoreDelta` object from the CL PQ light client spec."
     required: [base_root, removed, upserted]
     properties:
       base_root:
@@ -168,13 +168,11 @@ PQ:
       upserted:
         $ref: '#/PQ/CoreMembers'
 
-  LightClientCoreSetUpdate:
+  LightClientCoreUpdate:
     type: object
-    description: "The `LightClientCoreSetUpdate` object from the CL PQ light client spec."
-    required: [attested_header, confirmation, attesting_set, attesting_set_branch, randao_mix, randao_mix_branch, delta, finalized_header, finality_branch]
+    description: "The `LightClientCoreUpdate` object from the CL PQ light client spec."
+    required: [confirmation, attesting_set, attesting_set_branch, randao_mix, randao_mix_branch, delta, finalized_header, finality_branch]
     properties:
-      attested_header:
-        $ref: '#/PQ/LightClientCoreHeader'
       confirmation:
         $ref: '#/PQ/LightClientHeadConfirmation'
       attesting_set:
@@ -186,7 +184,7 @@ PQ:
       randao_mix_branch:
         $ref: '#/PQ/RandaoMixBranch'
       delta:
-        $ref: '#/PQ/CoreSetDelta'
+        $ref: '#/PQ/CoreDelta'
       finalized_header:
         $ref: '#/PQ/LightClientCoreHeader'
       finality_branch:
@@ -195,17 +193,17 @@ PQ:
   EpochProofPublicInputs:
     type: object
     description: "The `EpochProofPublicInputs` object from the CL PQ light client spec."
-    required: [origin, origin_core_set_root, justified, justified_state_root, core_set_root, finalized]
+    required: [origin, origin_core_root, justified, justified_state_root, core_root, finalized]
     properties:
       origin:
         $ref: '../misc.yaml#/Checkpoint'
-      origin_core_set_root:
+      origin_core_root:
         $ref: '../primitive.yaml#/Root'
       justified:
         $ref: '../misc.yaml#/Checkpoint'
       justified_state_root:
         $ref: '../primitive.yaml#/Root'
-      core_set_root:
+      core_root:
         $ref: '../primitive.yaml#/Root'
       finalized:
         $ref: '../misc.yaml#/Checkpoint'
