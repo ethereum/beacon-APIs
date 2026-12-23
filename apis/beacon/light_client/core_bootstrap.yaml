@@ -1,0 +1,59 @@
+get:
+  operationId: getLightClientCoreBootstrap
+  summary: Get `LightClientCoreBootstrap` structure for a requested block root
+  description: |
+    Requests the `LightClientCoreBootstrap` structure of the PQ light client protocol corresponding to a given post-PQ beacon block root: the block's header with the attesting set of its epoch, the members of its core and the randao mix that seeds its committees, proven against the block's state root.
+    Depending on the `Accept` header it can be returned either as JSON or SSZ-serialized bytes.
+
+    Servers SHOULD provide results as defined in `create_light_client_core_bootstrap` of the consensus specs. To fulfill a request, the requested block's post state and the core members of its epoch need to be known.
+  tags:
+    - Beacon
+  parameters:
+    - name: block_root
+      in: path
+      required: true
+      $ref: '../../../beacon-node-oapi.yaml#/components/parameters/BlockRoot'
+  responses:
+    "200":
+      description: Success
+      headers:
+        Eth-Consensus-Version:
+          $ref: '../../../beacon-node-oapi.yaml#/components/headers/Eth-Consensus-Version'
+      content:
+        application/json:
+          schema:
+            title: GetLightClientCoreBootstrapResponse
+            type: object
+            required: [version, data]
+            properties:
+              version:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/ConsensusVersion'
+              data:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/PQ.LightClientCoreBootstrap'
+        application/octet-stream:
+          schema:
+            description: "SSZ serialized `LightClientCoreBootstrap` bytes. Use Accept header to choose this response type"
+    "400":
+      description: Malformed request parameter
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 400
+            message: "Invalid block root value"
+    "404":
+      description: "`LightClientCoreBootstrap` instance cannot be produced for the given block root"
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 404
+            message: "LC core bootstrap unavailable"
+    "406":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotAcceptable"
+    "500":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/InternalError"
+    "501":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotImplementedError"

@@ -51,3 +51,9 @@ CGC
 RLP
 UTF
 uri
+XMSS
+leanXMSS
+upserted
+Izar
+gindex
+floorlog

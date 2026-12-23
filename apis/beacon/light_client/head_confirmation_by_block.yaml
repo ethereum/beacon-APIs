@@ -1,0 +1,57 @@
+get:
+  operationId: getLightClientHeadConfirmationByBlock
+  summary: Get the `LightClientHeadConfirmation` of a block
+  description: |
+    Requests the `LightClientHeadConfirmation` of the PQ light client protocol for a given block: the block with the votes of the core members on duty in one slot, for the block or a descendant of it, that reach the confirmation threshold.
+    Depending on the `Accept` header it can be returned either as JSON or SSZ-serialized bytes.
+  tags:
+    - Beacon
+  parameters:
+    - name: block_id
+      in: path
+      required: true
+      $ref: '../../../beacon-node-oapi.yaml#/components/parameters/BlockId'
+  responses:
+    "200":
+      description: Success
+      headers:
+        Eth-Consensus-Version:
+          $ref: '../../../beacon-node-oapi.yaml#/components/headers/Eth-Consensus-Version'
+      content:
+        application/json:
+          schema:
+            title: GetLightClientHeadConfirmationByBlockResponse
+            type: object
+            required: [version, data]
+            properties:
+              version:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/ConsensusVersion'
+              data:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/PQ.LightClientHeadConfirmation'
+        application/octet-stream:
+          schema:
+            description: "SSZ serialized `LightClientHeadConfirmation` bytes. Use Accept header to choose this response type"
+    "400":
+      description: "The block ID supplied could not be parsed"
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 400
+            message: "Invalid block ID: current"
+    "404":
+      description: "No `LightClientHeadConfirmation` is available for the block"
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 404
+            message: "LC head confirmation unavailable"
+    "406":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotAcceptable"
+    "500":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/InternalError"
+    "501":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotImplementedError"

@@ -1,0 +1,229 @@
+PQ:
+  XMSSPubkey:
+    type: string
+    format: hex
+    description: "A leanXMSS public key, the Merkle root followed by the public parameter, from the CL Izar spec."
+    pattern: "^0x[a-fA-F0-9]{80}$"
+
+  XMSSSignature:
+    type: string
+    format: hex
+    description: "A leanXMSS signature from the CL Izar spec."
+    pattern: "^0x[a-fA-F0-9]+$"
+
+  AttestingSetBranch:
+    type: array
+    description: "Merkle proof consisting of `floorlog2(ATTESTING_SET_GINDEX_PQ)` roots, proving one of the `attesting_sets` within `BeaconState`."
+    items:
+      $ref: '../primitive.yaml#/Root'
+    minItems: 13
+    maxItems: 13
+
+  RandaoMixBranch:
+    type: array
+    description: "Merkle proof consisting of `floorlog2(RANDAO_MIXES_GINDEX_PQ) + floorlog2(EPOCHS_PER_HISTORICAL_VECTOR)` roots, proving one of the `randao_mixes` within `BeaconState`."
+    items:
+      $ref: '../primitive.yaml#/Root'
+    minItems: 24
+    maxItems: 24
+
+  ExecutionBlockHashBranch:
+    type: array
+    description: "Merkle proof consisting of `floorlog2(EXECUTION_BLOCK_HASH_GINDEX_PQ)` roots, proving the payload bid's `parent_block_hash` within `BeaconBlockBody`."
+    items:
+      $ref: '../primitive.yaml#/Root'
+    minItems: 11
+    maxItems: 11
+
+  FinalizedRootBranch:
+    type: array
+    description: "Merkle proof consisting of `floorlog2(FINALIZED_ROOT_GINDEX_PQ)` roots, proving `finalized_checkpoint.root` within `BeaconState`."
+    items:
+      $ref: '../primitive.yaml#/Root'
+    minItems: 9
+    maxItems: 9
+
+  LightClientCoreHeader:
+    type: object
+    description: "The `LightClientCoreHeader` object from the CL PQ light client spec."
+    required: [beacon, execution_block_hash, execution_branch]
+    properties:
+      beacon:
+        $ref: '../phase0/block.yaml#/Phase0/BeaconBlockHeader'
+      execution_block_hash:
+        $ref: '../primitive.yaml#/Hash32'
+      execution_branch:
+        $ref: '#/PQ/ExecutionBlockHashBranch'
+
+  CoreMember:
+    type: object
+    description: "The `CoreMember` object from the CL PQ spec: a core member as the attesting set commits to it."
+    required: [validator_index, pubkey, effective_balance]
+    properties:
+      validator_index:
+        $ref: '../primitive.yaml#/Uint64'
+      pubkey:
+        $ref: '#/PQ/XMSSPubkey'
+      effective_balance:
+        $ref: '../primitive.yaml#/Gwei'
+
+  CoreMembers:
+    type: array
+    description: "The `CoreMembers` list from the CL PQ spec, sorted by validator index."
+    items:
+      $ref: '#/PQ/CoreMember'
+
+  AttestingSetSummary:
+    type: object
+    description: "The `AttestingSetSummary` object from the CL PQ light client spec: the `AttestingSet` with its core list replaced by that list's hash tree root."
+    required: [epoch, core_list_root, orbit, orbit_candidate_count, core_root]
+    properties:
+      epoch:
+        $ref: '../primitive.yaml#/Uint64'
+      core_list_root:
+        $ref: '../primitive.yaml#/Root'
+      orbit:
+        type: array
+        items:
+          $ref: '../primitive.yaml#/Uint64'
+      orbit_candidate_count:
+        $ref: '../primitive.yaml#/Uint64'
+      core_root:
+        $ref: '../primitive.yaml#/Root'
+
+  CompactCoreAttestation:
+    type: object
+    description: "The `CompactCoreAttestation` object from the CL PQ light client spec: the votes of core members for one `AttestationData`."
+    required: [data, participation, signatures]
+    properties:
+      data:
+        $ref: '../phase0/attestation_data.yaml#/Phase0/AttestationData'
+      participation:
+        type: string
+        format: hex
+        pattern: "^0x[a-fA-F0-9]{2,}$"
+        description: "SSZ hexadecimal Bitlist, one bit per core member in the order of `CoreMembers`."
+      signatures:
+        type: array
+        description: "One XMSS signature per set bit of `participation`, in position order."
+        items:
+          $ref: '#/PQ/XMSSSignature'
+
+  CoreSnapshot:
+    type: object
+    description: "The `CoreSnapshot` object from the CL PQ light client spec."
+    required: [attesting_set, attesting_set_branch, core_members, randao_mix, randao_mix_branch]
+    properties:
+      attesting_set:
+        $ref: '#/PQ/AttestingSetSummary'
+      attesting_set_branch:
+        $ref: '#/PQ/AttestingSetBranch'
+      core_members:
+        $ref: '#/PQ/CoreMembers'
+      randao_mix:
+        $ref: '../primitive.yaml#/Bytes32'
+      randao_mix_branch:
+        $ref: '#/PQ/RandaoMixBranch'
+
+  LightClientCoreBootstrap:
+    type: object
+    description: "The `LightClientCoreBootstrap` object from the CL PQ light client spec."
+    required: [header, snapshot]
+    properties:
+      header:
+        $ref: '#/PQ/LightClientCoreHeader'
+      snapshot:
+        $ref: '#/PQ/CoreSnapshot'
+
+  LightClientHeadConfirmation:
+    type: object
+    description: "The `LightClientHeadConfirmation` object from the CL PQ light client spec."
+    required: [attested_header, head_chain, core_root, attestations]
+    properties:
+      attested_header:
+        $ref: '#/PQ/LightClientCoreHeader'
+      head_chain:
+        type: array
+        description: "The headers from the child of `attested_header` to the voted block, oldest first."
+        items:
+          $ref: '../phase0/block.yaml#/Phase0/BeaconBlockHeader'
+      core_root:
+        $ref: '../primitive.yaml#/Root'
+      attestations:
+        type: array
+        items:
+          $ref: '#/PQ/CompactCoreAttestation'
+
+  CoreDelta:
+    type: object
+    description: "The `CoreDelta` object from the CL PQ light client spec."
+    required: [base_root, removed, upserted]
+    properties:
+      base_root:
+        $ref: '../primitive.yaml#/Root'
+      removed:
+        type: array
+        items:
+          $ref: '../primitive.yaml#/Uint64'
+      upserted:
+        $ref: '#/PQ/CoreMembers'
+
+  LightClientCoreUpdate:
+    type: object
+    description: "The `LightClientCoreUpdate` object from the CL PQ light client spec."
+    required: [confirmation, attesting_set, attesting_set_branch, randao_mix, randao_mix_branch, delta, finalized_header, finality_branch]
+    properties:
+      confirmation:
+        $ref: '#/PQ/LightClientHeadConfirmation'
+      attesting_set:
+        $ref: '#/PQ/AttestingSetSummary'
+      attesting_set_branch:
+        $ref: '#/PQ/AttestingSetBranch'
+      randao_mix:
+        $ref: '../primitive.yaml#/Bytes32'
+      randao_mix_branch:
+        $ref: '#/PQ/RandaoMixBranch'
+      delta:
+        $ref: '#/PQ/CoreDelta'
+      finalized_header:
+        $ref: '#/PQ/LightClientCoreHeader'
+      finality_branch:
+        $ref: '#/PQ/FinalizedRootBranch'
+
+  EpochProofPublicInputs:
+    type: object
+    description: "The `EpochProofPublicInputs` object from the CL PQ light client spec."
+    required: [origin, origin_core_root, justified, justified_state_root, core_root, finalized]
+    properties:
+      origin:
+        $ref: '../misc.yaml#/Checkpoint'
+      origin_core_root:
+        $ref: '../primitive.yaml#/Root'
+      justified:
+        $ref: '../misc.yaml#/Checkpoint'
+      justified_state_root:
+        $ref: '../primitive.yaml#/Root'
+      core_root:
+        $ref: '../primitive.yaml#/Root'
+      finalized:
+        $ref: '../misc.yaml#/Checkpoint'
+
+  LightClientEpochProof:
+    type: object
+    description: "The `LightClientEpochProof` object from the CL PQ light client spec."
+    required: [public_inputs, proof_system, program_hash, proof]
+    properties:
+      public_inputs:
+        $ref: '#/PQ/EpochProofPublicInputs'
+      proof_system:
+        type: string
+        format: hex
+        pattern: "^0x[a-fA-F0-9]{8}$"
+        description: "Registered proof system identifier."
+      program_hash:
+        $ref: '../primitive.yaml#/Bytes32'
+      proof:
+        type: string
+        format: hex
+        pattern: "^0x[a-fA-F0-9]*$"
+        description: "The proof bytes in the format of the proof system."
