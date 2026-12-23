@@ -35,6 +35,14 @@ PQ:
     minItems: 11
     maxItems: 11
 
+  FinalizedRootBranch:
+    type: array
+    description: "Merkle proof consisting of `floorlog2(FINALIZED_ROOT_GINDEX_PQ)` roots, proving `finalized_checkpoint.root` within `BeaconState`."
+    items:
+      $ref: '../primitive.yaml#/Root'
+    minItems: 9
+    maxItems: 9
+
   LightClientCoreHeader:
     type: object
     description: "The `LightClientCoreHeader` object from the CL PQ light client spec."
@@ -165,7 +173,7 @@ PQ:
   LightClientCoreSetUpdate:
     type: object
     description: "The `LightClientCoreSetUpdate` object from the CL PQ light client spec."
-    required: [attested_header, confirmation, attesting_set, attesting_set_branch, randao_mix, randao_mix_branch, delta]
+    required: [attested_header, confirmation, attesting_set, attesting_set_branch, randao_mix, randao_mix_branch, delta, finalized_header, finality_branch]
     properties:
       attested_header:
         $ref: '#/PQ/LightClientCoreHeader'
@@ -181,6 +189,10 @@ PQ:
         $ref: '#/PQ/RandaoMixBranch'
       delta:
         $ref: '#/PQ/CoreSetDelta'
+      finalized_header:
+        $ref: '#/PQ/LightClientCoreHeader'
+      finality_branch:
+        $ref: '#/PQ/FinalizedRootBranch'
 
   EpochProofPublicInputs:
     type: object
