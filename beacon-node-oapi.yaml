@@ -567,6 +567,8 @@ components:
       $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/SignedExecutionPayloadEnvelope"
     Heze.SignedExecutionPayloadEnvelopeContents:
       $ref: "./types/heze/execution_payload_envelope.yaml#/Heze/SignedExecutionPayloadEnvelopeContents"
+    Izar.PayloadTimelinessCommittee:
+      $ref: "./types/izar/payload_timeliness_committee.yaml#/Izar/PayloadTimelinessCommittee"
     Node:
       $ref: './types/fork_choice.yaml#/Node'
     ExtraData:
