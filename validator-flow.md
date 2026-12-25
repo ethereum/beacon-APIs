@@ -6,13 +6,13 @@ permalink: /validator-flow/
 
 # Validator Flow
 
-Detail explanation how validator should utilize this API to perform his regular BeaconChain duties.
+Detailed explanation of how validator should utilize this API to perform his regular BeaconChain duties.
 
 
 ### Block Proposing
 
 On start of every epoch, validator should [fetch proposer duties](#/Validator/getProposerDutiesV2).
-Result is array of objects, each containing proposer pubkey and slot at which he is suppose to propose.
+Result is array of objects, each containing proposer pubkey and slot at which he is supposed to propose.
 
 [Submit signed proposer preferences](#/Validator/submitProposerPreferences) for upcoming Gloas
 proposal slots, starting one epoch before the fork.
@@ -57,7 +57,7 @@ If reorg is detected, refresh outstanding proposer duties.
 ### Attestation
 
 On start of every epoch, validator should ask for attester duties for epoch + 1.
-Result are array of objects with validator, his committee and attestation slot.
+Result is array of objects with validator, his committee and attestation slot.
 
 Attesting:
 
@@ -85,7 +85,7 @@ If reorg is detected, refresh outstanding attester duties and subnet subscriptio
 ### PTC Attesting
 
 On start of every epoch beginning with the Gloas fork, validator should [fetch PTC duties](#/Validator/getPtcDuties) for the current and next epoch.
-Result are array of objects with validator index and assigned slot for payload timeliness committee participation.
+Result is array of objects with validator index and assigned slot for payload timeliness committee participation.
 
 PTC Attesting:
 
