@@ -20,7 +20,7 @@ get:
       content:
         application/json:
           schema:
-            title: GetExecutionPayloadEnvelopeResponse
+            title: GetSignedExecutionPayloadEnvelopeResponse
             type: object
             required: [version, execution_optimistic, finalized, data]
             properties:
