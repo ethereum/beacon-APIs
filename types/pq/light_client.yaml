@@ -58,7 +58,7 @@ PQ:
   CoreMember:
     type: object
     description: "The `CoreMember` object from the CL PQ spec: a core member as the attesting set commits to it."
-    required: [validator_index, pubkey, effective_balance]
+    required: [validator_index, pubkey, effective_balance, slashed]
     properties:
       validator_index:
         $ref: '../primitive.yaml#/Uint64'
@@ -66,6 +66,9 @@ PQ:
         $ref: '#/PQ/XMSSPubkey'
       effective_balance:
         $ref: '../primitive.yaml#/Gwei'
+      slashed:
+        type: boolean
+        description: "Whether the validator was slashed when the attesting set was fixed. Its balance counts in the weight on duty, its votes do not."
 
   CoreMembers:
     type: array
