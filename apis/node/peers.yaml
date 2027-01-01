@@ -29,7 +29,7 @@ get:
           schema:
             title: GetPeersResponse
             type: object
-            required: [data, meta]
+            required: [data]
             properties:
               data:
                 type: array
