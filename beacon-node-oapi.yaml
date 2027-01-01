@@ -17247,7 +17247,7 @@ paths:
           content:
             application/json:
               schema:
-                title: GetExecutionPayloadEnvelopeResponse
+                title: GetSignedExecutionPayloadEnvelopeResponse
                 type: object
                 required:
                   - version
