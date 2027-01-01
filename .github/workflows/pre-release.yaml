@@ -13,13 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-      - run: npm i -g @apidevtools/swagger-cli@4
+      - run: npm i -g @redocly/cli@2.93.0
       - name: Update Spec version
         run: "sed -i 's/version: \"Dev/version: \"${{ github.ref_name }}/' ./beacon-node-oapi.yaml"
       - name: Bundle yaml spec
-        run: "swagger-cli bundle ./beacon-node-oapi.yaml -r -t yaml -o ./deploy/beacon-node-oapi.yaml"
+        run: "redocly bundle ./beacon-node-oapi.yaml -d --ext yaml -o ./deploy/beacon-node-oapi.yaml"
       - name: Bundle json spec
-        run: "swagger-cli bundle ./beacon-node-oapi.yaml -r -t json -o ./deploy/beacon-node-oapi.json"
+        run: "redocly bundle ./beacon-node-oapi.yaml -d --ext json -o ./deploy/beacon-node-oapi.json"
       - name: Create Release Notes
         run: |
           echo "The following changes are included in this release:" > release-notes.md
