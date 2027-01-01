@@ -1,0 +1,45 @@
+get:
+  operationId: "getBuilderPQRegistrations"
+  summary: "Get State Builder PQ Registrations"
+  description: |
+    Returns builder post-quantum (PQ) registrations for state with given 'stateId'. Should return 400 if the state retrieved is prior to Heze.
+  tags:
+    - Beacon
+  parameters:
+    - name: state_id
+      in: path
+      $ref: '../../../beacon-node-oapi.yaml#/components/parameters/StateId'
+  responses:
+    "200":
+      description: Success
+      headers:
+        Eth-Consensus-Version:
+          $ref: '../../../beacon-node-oapi.yaml#/components/headers/Eth-Consensus-Version'
+          description: "The active consensus version to which the builder PQ registrations belong."
+      content:
+        application/json:
+          schema:
+            title: GetBuilderPQRegistrationsResponse
+            type: object
+            required: [version, execution_optimistic, finalized, data]
+            properties:
+              version:
+                $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ConsensusVersion"
+                example: "heze"
+              execution_optimistic:
+                $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ExecutionOptimistic"
+              finalized:
+                $ref: "../../../beacon-node-oapi.yaml#/components/schemas/Finalized"
+              data:
+                $ref: "../../../beacon-node-oapi.yaml#/components/schemas/Heze.BuilderPQRegistrations"
+        application/octet-stream:
+          schema:
+            description: "SSZ serialized `ProgressiveList[BuilderPQRegistration]` bytes. Use Accept header to choose this response type"
+    "400":
+      $ref: '../../../beacon-node-oapi.yaml#/components/responses/InvalidRequest'
+    "404":
+      $ref: '../../../beacon-node-oapi.yaml#/components/responses/NotFound'
+    "406":
+      $ref: '../../../beacon-node-oapi.yaml#/components/responses/NotAcceptable'
+    "500":
+      $ref: '../../../beacon-node-oapi.yaml#/components/responses/InternalError'

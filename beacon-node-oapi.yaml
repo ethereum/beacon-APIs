@@ -105,6 +105,10 @@ paths:
     $ref: "./apis/beacon/states/builder_pending_withdrawals.yaml"
   /eth/v1/beacon/states/{state_id}/builder_pending_payments:
     $ref: "./apis/beacon/states/builder_pending_payments.yaml"
+  /eth/v1/beacon/states/{state_id}/validator_pq_registrations:
+    $ref: "./apis/beacon/states/validator_pq_registrations.yaml"
+  /eth/v1/beacon/states/{state_id}/builder_pq_registrations:
+    $ref: "./apis/beacon/states/builder_pq_registrations.yaml"
 
   /eth/v1/beacon/headers:
     $ref: "./apis/beacon/blocks/headers.yaml"
@@ -555,6 +559,10 @@ components:
       $ref: "./types/gloas/builder.yaml#/Gloas/BuilderPendingPayments"
     Heze.BeaconState:
       $ref: "./types/heze/state.yaml#/Heze/BeaconState"
+    Heze.ValidatorPQRegistrations:
+      $ref: "./types/heze/pq_registration.yaml#/Heze/ValidatorPQRegistrations"
+    Heze.BuilderPQRegistrations:
+      $ref: "./types/heze/pq_registration.yaml#/Heze/BuilderPQRegistrations"
     Heze.BeaconBlock:
       $ref: "./types/heze/block.yaml#/Heze/BeaconBlock"
     Heze.SignedBeaconBlock:
