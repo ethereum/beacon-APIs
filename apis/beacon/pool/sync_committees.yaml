@@ -8,6 +8,8 @@ post:
 
     If a sync committee signature is validated successfully the node MUST publish that sync committee signature on all applicable subnets.
 
+    A sync committee signature that is identical to one the node has already validated MUST NOT be reported as failing validation.
+
     If one or more sync committee signatures fail validation the node MUST return a 400 error with details of which sync committee signatures have failed, and why.
 
   tags:
