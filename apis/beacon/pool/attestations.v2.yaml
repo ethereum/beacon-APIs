@@ -63,6 +63,8 @@ post:
     
     If an attestation is validated successfully, the node MUST publish that attestation on the appropriate subnet.
 
+    An attestation that is identical to one the node has already validated MUST NOT be reported as failing validation.
+
     If one or more attestations fail validation, the node MUST return a 400 error with details of which attestations have failed, and why.
 
     Prior to the Electra hard fork, this endpoint MUST be sent Attestation objects only.  At and after the Electra hard fork, this endpoint MUST be sent SingleAttestation objects only.

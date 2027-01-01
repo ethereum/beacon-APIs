@@ -58,6 +58,8 @@ post:
     A success response indicates that the payload attestation message passed validation and was
     successfully stored and broadcast.
 
+    A payload attestation message that is identical to one the node has already validated MUST NOT be reported as failing validation.
+
     If one or more payload attestation messages fail validation, the node MUST return a 400 error with details of which messages have failed, and why.
   parameters:
     - in: header
