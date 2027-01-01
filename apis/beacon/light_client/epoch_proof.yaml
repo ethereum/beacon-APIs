@@ -1,0 +1,58 @@
+get:
+  operationId: getLightClientEpochProof
+  summary: Get the `LightClientEpochProof` for a justified epoch
+  description: |
+    Requests the `LightClientEpochProof` of the PQ light client protocol whose `justified.epoch` is the given epoch. Only nodes with the proof capability serve this endpoint; the proof system is identified in the response.
+    Depending on the `Accept` header it can be returned either as JSON or SSZ-serialized bytes.
+  tags:
+    - Beacon
+  parameters:
+    - name: epoch
+      in: query
+      required: true
+      schema:
+        $ref: '../../../beacon-node-oapi.yaml#/components/schemas/Uint64'
+  responses:
+    "200":
+      description: Success
+      headers:
+        Eth-Consensus-Version:
+          $ref: '../../../beacon-node-oapi.yaml#/components/headers/Eth-Consensus-Version'
+      content:
+        application/json:
+          schema:
+            title: GetLightClientEpochProofResponse
+            type: object
+            required: [version, data]
+            properties:
+              version:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/ConsensusVersion'
+              data:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/PQ.LightClientEpochProof'
+        application/octet-stream:
+          schema:
+            description: "SSZ serialized `LightClientEpochProof` bytes. Use Accept header to choose this response type"
+    "400":
+      description: Malformed request parameter
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 400
+            message: "Invalid epoch value"
+    "404":
+      description: "No `LightClientEpochProof` is available for the epoch"
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 404
+            message: "LC epoch proof unavailable"
+    "406":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotAcceptable"
+    "500":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/InternalError"
+    "501":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotImplementedError"

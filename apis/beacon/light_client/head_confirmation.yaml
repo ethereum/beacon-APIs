@@ -1,0 +1,45 @@
+get:
+  operationId: getLightClientHeadConfirmation
+  summary: Get the latest `LightClientHeadConfirmation`
+  description: |
+    Requests the latest `LightClientHeadConfirmation` of the PQ light client protocol: the head of the node's fork choice with the votes of the core members on duty in one slot that reach the confirmation threshold.
+    Depending on the `Accept` header it can be returned either as JSON or SSZ-serialized bytes.
+
+    Servers SHOULD provide results as defined in `create_light_client_head_confirmation` of the consensus specs.
+  tags:
+    - Beacon
+  responses:
+    "200":
+      description: Success
+      headers:
+        Eth-Consensus-Version:
+          $ref: '../../../beacon-node-oapi.yaml#/components/headers/Eth-Consensus-Version'
+      content:
+        application/json:
+          schema:
+            title: GetLightClientHeadConfirmationResponse
+            type: object
+            required: [version, data]
+            properties:
+              version:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/ConsensusVersion'
+              data:
+                $ref: '../../../beacon-node-oapi.yaml#/components/schemas/PQ.LightClientHeadConfirmation'
+        application/octet-stream:
+          schema:
+            description: "SSZ serialized `LightClientHeadConfirmation` bytes. Use Accept header to choose this response type"
+    "404":
+      description: "No `LightClientHeadConfirmation` is available"
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 404
+            message: "LC head confirmation unavailable"
+    "406":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotAcceptable"
+    "500":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/InternalError"
+    "501":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotImplementedError"

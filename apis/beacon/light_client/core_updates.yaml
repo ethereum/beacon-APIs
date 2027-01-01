@@ -1,0 +1,55 @@
+get:
+  operationId: getLightClientCoreUpdatesByRange
+  summary: Get `LightClientCoreUpdate` instances in a requested epoch range
+  description: |
+    Requests the `LightClientCoreUpdate` instances of the PQ light client protocol for the epochs `[start_epoch, start_epoch + count)`, leading up to the current epoch as selected by fork choice. Each update carries a confirmed block of its epoch, the attesting set of the next epoch and its randao mix proven from that block's state, and the delta between the core members of the two epochs.
+    Depending on the `Accept` header they can be returned either as JSON or SSZ-serialized bytes.
+
+    Servers SHOULD provide results as defined in `create_light_client_core_update` of the consensus specs. They MUST respond with at least the earliest known result within the requested range, and MUST send results in consecutive order (by epoch). The response MUST NOT contain more than `min(MAX_REQUEST_LIGHT_CLIENT_UPDATES, count)` results.
+  tags:
+    - Beacon
+  parameters:
+    - name: start_epoch
+      in: query
+      required: true
+      schema:
+        $ref: '../../../beacon-node-oapi.yaml#/components/schemas/Uint64'
+    - name: count
+      in: query
+      required: true
+      schema:
+        $ref: '../../../beacon-node-oapi.yaml#/components/schemas/Uint64'
+  responses:
+    "200":
+      description: Success
+      content:
+        application/json:
+          schema:
+            title: GetLightClientCoreUpdatesByRangeResponse
+            type: array
+            items:
+              type: object
+              required: [version, data]
+              properties:
+                version:
+                  $ref: '../../../beacon-node-oapi.yaml#/components/schemas/ConsensusVersion'
+                data:
+                  $ref: '../../../beacon-node-oapi.yaml#/components/schemas/PQ.LightClientCoreUpdate'
+        application/octet-stream:
+          schema:
+            description: "Sequence of zero or more `response_chunk`. Each _successful_ `response_chunk` MUST contain a single `LightClientCoreUpdate` payload, prefixed with the 8-byte little-endian payload length and the 4-byte fork digest, as `LightClientUpdatesByRange` does for the Altair light client protocol."
+    "400":
+      description: Malformed request parameter
+      content:
+        application/json:
+          schema:
+            $ref: "../../../beacon-node-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 400
+            message: "Invalid epoch range"
+    "406":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotAcceptable"
+    "500":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/InternalError"
+    "501":
+      $ref: "../../../beacon-node-oapi.yaml#/components/responses/NotImplementedError"
