@@ -56,7 +56,10 @@ get:
             description: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format
           examples:
             head:
-              description: Deprecated, use `head_v2` instead.
+              description: |
+                Deprecated, use `head_v2` instead.
+
+                `epoch_transition` has the same meaning as in `head_v2`.
               value: |
                 event: head
                 data: {"slot":"10", "block":"0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "state":"0x600e852a08c1200654ddf11025f1ceacb3c2e74bdd5c630cde0838b2591b69f9", "epoch_transition":false, "previous_duty_dependent_root":"0x5e0043f107cb57913498fbf2f99ff55e730bf1e151f02f221e977c91a90a0e91", "current_duty_dependent_root":"0x5e0043f107cb57913498fbf2f99ff55e730bf1e151f02f221e977c91a90a0e91", "execution_optimistic": false}
@@ -70,6 +73,8 @@ get:
 
                 `slot` is the slot of the head block. `current_epoch_dependent_root` is `get_block_root_at_slot(state, compute_start_slot_at_epoch(epoch - 1) - 1)` and `next_epoch_dependent_root` is `get_block_root_at_slot(state, compute_start_slot_at_epoch(epoch) - 1)`, where `epoch` is obtained by `compute_epoch_at_slot(slot)`.
                 All dependent roots use the genesis block root in the case of underflow.
+
+                `epoch_transition` is `true` if `compute_epoch_at_slot(slot)` is greater than `compute_epoch_at_slot(parent_slot)`, where `parent_slot` is the slot of the parent of the head block, that is, if the state transition to the head block crossed an epoch boundary. It does not depend on the previous head.
               value: |
                 event: head_v2
                 data: {"version": "gloas", "data":{"slot":"10", "block":"0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "state":"0x600e852a08c1200654ddf11025f1ceacb3c2e74bdd5c630cde0838b2591b69f9", "payload_status": "empty", "epoch_transition":false, "current_epoch_dependent_root":"0x5e0043f107cb57913498fbf2f99ff55e730bf1e151f02f221e977c91a90a0e91", "next_epoch_dependent_root":"0x5e0043f107cb57913498fbf2f99ff55e730bf1e151f02f221e977c91a90a0e91", "execution_optimistic": false}}
@@ -116,15 +121,23 @@ get:
                 event: bls_to_execution_change
                 data: {"message":{"validator_index":"1", "from_bls_pubkey":"0x933ad9491b62059dd065b560d256d8957a8c402cc6e8d8ee7290ae11e8f7329267a8811c397529dac52ae1342ba58c95", "to_execution_address":"0x9Be8d619c56699667c1feDCD15f6b14D8B067F72"}, "signature":"0x1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505cc411d61252fb6cb3fa0017b679f8bb2305b26a285fa2737f175668d0dff91cc1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505"}
             finalized_checkpoint:
-              description: Finalized checkpoint has been updated
+              description: |
+                Finalized checkpoint has been updated.
+
+                `epoch` and `block` are the epoch and the block root of the new finalized checkpoint. `state` is the `state_root` of that block, which is the state root after the block is processed, not the root of the state at the first slot of `epoch`.
               value: |
                 event: finalized_checkpoint
                 data: {"block":"0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "state":"0x600e852a08c1200654ddf11025f1ceacb3c2e74bdd5c630cde0838b2591b69f9", "epoch":"2", "execution_optimistic": false }
             chain_reorg:
-              description: The node has reorganized its chain
+              description: |
+                The node has reorganized its chain.
+
+                `slot` is the slot of the new head block, and `epoch` is `compute_epoch_at_slot(slot)`.
+                `depth` is `max(old_head_slot, new_head_slot) - ancestor_slot`, where `ancestor_slot` is the slot of the latest block that is an ancestor of both the old and the new head block.
+                For example, if the old head is at slot 11, the new head at slot 12, and both are children of the block at slot 10, then `depth` is 2.
               value: |
                 event: chain_reorg
-                data: {"slot":"200", "depth":"50", "old_head_block":"0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "new_head_block":"0x76262e91970d375a19bfe8a867288d7b9cde43c8635f598d93d39d041706fc76", "old_head_state":"0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "new_head_state":"0x600e852a08c1200654ddf11025f1ceacb3c2e74bdd5c630cde0838b2591b69f9", "epoch":"2", "execution_optimistic": false}
+                data: {"slot":"200", "depth":"50", "old_head_block":"0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "new_head_block":"0x76262e91970d375a19bfe8a867288d7b9cde43c8635f598d93d39d041706fc76", "old_head_state":"0x9a2fefd2fdb57f74993c7780ea5b9030d2897b615b89f808011ca5aebed54eaf", "new_head_state":"0x600e852a08c1200654ddf11025f1ceacb3c2e74bdd5c630cde0838b2591b69f9", "epoch":"6", "execution_optimistic": false}
             contribution_and_proof:
               description: The node has received a SignedContributionAndProof (from P2P or API) that passes validation rules of the `sync_committee_contribution_and_proof` topic
               value: |
